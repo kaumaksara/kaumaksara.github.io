@@ -5,6 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Bab 1 — Kaum Aksara</title>
   <style>
+        /* Efek layar buram saat terdeteksi tangkap layar / pindah fokus */
+    body.layar-terkunci .isi-cerita {
+      filter: blur(18px);
+      opacity: 0.05;
+      transition: none;
+    }
+
+    /* Proteksi Anti Blok Teks & Watermark Samar */
+    .isi-cerita {
+      position: relative;
+      -webkit-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' version='1.1' height='140px' width='220px'><text transform='translate(20, 100) rotate(-25)' fill='rgba(197, 160, 89, 0.045)' font-size='14' font-family='sans-serif'>kaumaksara.github.io</text></svg>");
+    }
         .isi-cerita {
       -webkit-user-select: none;
       -ms-user-select: none;
@@ -147,7 +162,10 @@ Mendadak ia panik, terlebih arah yang dituju bukan ke kota, tapi masuk ke dalam 
     <a href="index.html">← Kembali ke Arsip</a>
     <a href="https://trakteer.id" target="_blank">Traktir Penulis →</a>
   </div>
-
+  
+  <footer style="margin-top: 40px; text-align: center; font-family: sans-serif; font-size: 0.75rem; color: var(--text-muted); border-top: 1px solid var(--border-color); padding-top: 20px;">
+    © 2026 Kaum Aksara (kaumaksara.github.io). Seluruh hak cipta dilindungi undang-undang. Dilarang menyalin atau mempublikasikan ulang sebagian maupun seluruh isi cerita tanpa izin tertulis dari penulis.
+  </footer>
   <script>
     const savedTheme = localStorage.getItem('theme');
     const toggleBtn = document.getElementById('themeToggle');
@@ -168,7 +186,34 @@ Mendadak ia panik, terlebih arah yang dituju bukan ke kota, tapi masuk ke dalam 
         e.preventDefault();
       }
     });
+        // Mencegah pintasan keyboard Ctrl+C, Ctrl+U, dan Ctrl+S
+    document.addEventListener('keydown', function(e) {
+      if (e.ctrlKey && (e.key === 'c' || e.key === 'C' || e.key === 'u' || e.key === 'U' || e.key === 's' || e.key === 'S')) {
+        e.preventDefault();
+      }
+    });
+
+    // Memburamkan narasi jika tombol PrintScreen ditekan atau fokus layar berpindah
+    document.addEventListener('keyup', function(e) {
+      if (e.key === 'PrintScreen') {
+        document.body.classList.add('layar-terkunci');
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText('');
+        }
+        alert('Tangkapan layar dinonaktifkan untuk melindungi hak cipta Kaum Aksara.');
+        setTimeout(() => document.body.classList.remove('layar-terkunci'), 2000);
+      }
+    });
+
+    window.addEventListener('blur', function() {
+      document.body.classList.add('layar-terkunci');
+    });
+
+    window.addEventListener('focus', function() {
+      document.body.classList.remove('layar-terkunci');
+    });
 
   </script>
+    
 </body>
 </html>
